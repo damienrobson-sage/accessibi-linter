@@ -1,13 +1,30 @@
 {
-  "name": "eslint-a11y",
+  "name": "eslint-plugin-a11y",
   "version": "1.0.0",
-  "description": "```js import a11y from \"path/to/file\";",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "description": "An ESLint plugin for custom accessibility rules from the Sage Accessibility team.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": "./index.js",
+  "files": [
+    "index.js",
+    "helpers.js",
+    "rules/"
+  ],
+  "peerDependencies": {
+    "eslint": "^9.0.0 || ^10.0.0"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "module"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/damienrobson-sage/eslint-a11y.git"
+  },
+  "keywords": [
+    "eslint",
+    "eslintplugin",
+    "eslint-plugin",
+    "accessibility",
+    "a11y",
+    "jsx"
+  ],
+  "author": "Damien Robson <damien.robson@sage.com>",
+  "license": "ISC"
 }

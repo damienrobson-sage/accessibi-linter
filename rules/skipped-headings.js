@@ -1,3 +1,5 @@
+import { findAttribute } from "../helpers.js";
+
 export default {
   meta: {
     type: "problem",
