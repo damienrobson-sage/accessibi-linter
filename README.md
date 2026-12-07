@@ -15,6 +15,9 @@ npm install --save-dev eslint ../eslint-a11y
 The example assumes the checkout is next to your project. Adjust the path to
 match your checkout.
 
+Read the
+[official ESLint guidance on creating custom rules](https://eslint.org/docs/latest/extend/custom-rules).
+
 ## Usage
 
 Add this entry to your ESLint flat config, or use it as a starting point for
@@ -57,7 +60,8 @@ npx eslint .
 
 ## Testing
 
-From the plugin checkout, install the development dependencies and run the tests.
+From the plugin checkout, install the development dependencies and run the
+tests.
 
 ```sh
 npm install
@@ -65,7 +69,7 @@ npm test
 ```
 
 Each rule has a `*.test.js` file in `tests/`. The suite uses ESLint's
-`RuleTester` with JSX enabled and runs through Node's built-in test runner.
-When adding or changing a rule, include JSX examples that should pass and
-examples that should report a diagnostic. For editor suggestions, assert the
-exact JSX produced by applying the suggestion.
+`RuleTester` with JSX enabled and runs through Node's built-in test runner. When
+adding or changing a rule, include JSX examples that should pass and examples
+that should report a diagnostic. For editor suggestions, assert the exact JSX
+produced by applying the suggestion.
