@@ -37,6 +37,10 @@ export default [
     plugins: { a11y },
     rules: {
       "a11y/missing-role": "warn",
+      "a11y/no-focusable-in-aria-hidden": "warn",
+      "a11y/no-nested-interactive": "warn",
+      "a11y/require-dialog-name": "warn",
+      "a11y/require-visible-field-label": "warn",
       "a11y/skipped-headings": "warn",
       "a11y/use-of-hr": "warn",
     },
@@ -52,11 +56,15 @@ npx eslint .
 
 ## Rules
 
-| Rule                    | What it checks                                                                                                                                           |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `a11y/missing-role`     | Flags `<div>` and `<Box>` elements that have `aria-label` without a `role` attribute.                                                                    |
-| `a11y/skipped-headings` | Flags jumps of more than one heading level in source order. Recognizes `<h1>` through `<h6>` and `<Typography>` with a literal `variant` such as `"h2"`. |
-| `a11y/use-of-hr`        | Flags every `<hr>` and `<Hr>` for review. Use a horizontal rule for a thematic break.                                                                    |
+| Rule                               | What it checks                                                                                                                                                          |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `a11y/missing-role`                | Flags `<div>` and `<Box>` elements that have `aria-label` without a `role` attribute.                                                                                   |
+| `a11y/no-focusable-in-aria-hidden` | Flags elements that can receive Tab focus when they or an enclosing JSX element have a literal `aria-hidden="true"` or `aria-hidden={true}`.                            |
+| `a11y/no-nested-interactive`       | Flags an `<a>` or `<button>` directly inside another `<a>` or `<button>`.                                                                                               |
+| `a11y/require-dialog-name`         | Checks `<dialog>`, `<Dialog>`, and elements with `role="dialog"` or `role="alertdialog"` for `aria-label` or `aria-labelledby`. `<Dialog>` also accepts a `title` prop. |
+| `a11y/require-visible-field-label` | Flags `<TextField>` with `hiddenLabel` enabled and a placeholder supplied.                                                                                              |
+| `a11y/skipped-headings`            | Flags jumps of more than one heading level in source order. Recognizes `<h1>` through `<h6>` and `<Typography>` with a literal `variant` such as `"h2"`.                |
+| `a11y/use-of-hr`                   | Flags every `<hr>` and `<Hr>` for review. Use a horizontal rule for a thematic break.                                                                                   |
 
 ## Testing
 
