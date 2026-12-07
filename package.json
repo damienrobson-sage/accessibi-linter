@@ -5,12 +5,18 @@
   "type": "module",
   "main": "./index.js",
   "exports": "./index.js",
+  "scripts": {
+    "test": "node --test"
+  },
   "files": [
     "index.js",
     "helpers.js",
     "rules/"
   ],
   "peerDependencies": {
+    "eslint": "^9.0.0 || ^10.0.0"
+  },
+  "devDependencies": {
     "eslint": "^9.0.0 || ^10.0.0"
   },
   "repository": {
