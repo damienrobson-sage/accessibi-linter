@@ -54,3 +54,18 @@ npx eslint .
 | `a11y/missing-role`     | Flags `<div>` and `<Box>` elements that have `aria-label` without a `role` attribute.                                                                    |
 | `a11y/skipped-headings` | Flags jumps of more than one heading level in source order. Recognizes `<h1>` through `<h6>` and `<Typography>` with a literal `variant` such as `"h2"`. |
 | `a11y/use-of-hr`        | Flags every `<hr>` and `<Hr>` for review. Use a horizontal rule for a thematic break.                                                                    |
+
+## Testing
+
+From the plugin checkout, install the development dependencies and run the tests.
+
+```sh
+npm install
+npm test
+```
+
+Each rule has a `*.test.js` file in `tests/`. The suite uses ESLint's
+`RuleTester` with JSX enabled and runs through Node's built-in test runner.
+When adding or changing a rule, include JSX examples that should pass and
+examples that should report a diagnostic. For editor suggestions, assert the
+exact JSX produced by applying the suggestion.
