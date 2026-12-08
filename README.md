@@ -1,4 +1,4 @@
-# eslint-plugin-a11y
+# accessibi-linter
 
 Custom ESLint rules for JSX accessibility from the Sage Accessibility team.
 
@@ -9,7 +9,7 @@ checkout of this repository. If your project already uses a supported ESLint
 version, omit `eslint` from the command.
 
 ```sh
-npm install --save-dev eslint ../eslint-a11y
+npm install --save-dev eslint ../accessibi-linter
 ```
 
 The example assumes the checkout is next to your project. Adjust the path to
@@ -24,7 +24,7 @@ Add this entry to your ESLint flat config, or use it as a starting point for
 `eslint.config.mjs`. Each rule is enabled individually.
 
 ```js
-import a11y from "eslint-plugin-a11y";
+import a11y from "accessibi-linter";
 
 export default [
   {

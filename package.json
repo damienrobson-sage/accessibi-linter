@@ -21,7 +21,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/damienrobson-sage/eslint-a11y.git"
+    "url": "git+https://github.com/damienrobson-sage/accessibi-linter.git"
   },
   "keywords": [
     "eslint",
