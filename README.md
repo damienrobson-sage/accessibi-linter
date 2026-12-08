@@ -38,6 +38,15 @@ export default [
 ];
 ```
 
+If you already have a `plugins` entry, you can also import the config
+explicitly:
+
+```js
+  plugins: {
+    ...a11y.configs["flat/recommended"].plugins,
+  }
+```
+
 The recommended config registers the plugin under the `a11y` namespace, enables
 JSX parsing, and turns on rules marked as recommended. You can also configure
 individual rules yourself.
