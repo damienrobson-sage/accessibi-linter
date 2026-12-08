@@ -3,15 +3,17 @@
   "version": "1.0.0",
   "description": "An ESLint plugin for custom accessibility rules from the Sage Accessibility team.",
   "type": "module",
-  "main": "./index.js",
-  "exports": "./index.js",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js"
+  },
   "scripts": {
+    "build": "node ./scripts/build.js",
+    "prepack": "npm run build",
     "test": "node --test"
   },
   "files": [
-    "index.js",
-    "helpers.js",
-    "rules/"
+    "dist/"
   ],
   "peerDependencies": {
     "eslint": "^9.0.0 || ^10.0.0"
@@ -21,7 +23,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/damienrobson-sage/accessibi-linter.git"
+    "url": "https://github.com/damienrobson-sage/accessibi-linter"
   },
   "keywords": [
     "eslint",
@@ -32,5 +34,5 @@
     "jsx"
   ],
   "author": "Damien Robson <damien.robson@sage.com>",
-  "license": "ISC"
+  "license": "MIT"
 }

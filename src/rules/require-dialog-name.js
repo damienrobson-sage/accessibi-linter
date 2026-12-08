@@ -1,4 +1,4 @@
-import { findAttribute, getLiteralAttributeValue } from "../helpers.js";
+import { findAttribute, getLiteralAttributeValue } from "../util/helpers.js";
 
 function hasName(node, name) {
   const attribute = findAttribute(node, name);

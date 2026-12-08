@@ -1,4 +1,4 @@
-import { findAttribute } from "../helpers.js";
+import { findAttribute } from "../util/helpers.js";
 
 export default {
   meta: {

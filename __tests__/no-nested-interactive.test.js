@@ -1,4 +1,4 @@
-import rule from "../rules/no-nested-interactive.js";
+import rule from "../src/rules/no-nested-interactive.js";
 import ruleTester from "./rule-tester.js";
 
 ruleTester.run("no-nested-interactive", rule, {

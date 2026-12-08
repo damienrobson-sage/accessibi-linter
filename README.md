@@ -4,16 +4,20 @@ Custom ESLint rules for JSX accessibility from the Sage Accessibility team.
 
 ## Installation
 
-The plugin supports ESLint 9 and 10. From your project, install it from a local
-checkout of this repository. If your project already uses a supported ESLint
-version, omit `eslint` from the command.
+The plugin supports ESLint 9 and 10. Once the package is published to npm,
+install it from your project directory. If your project already uses a
+supported ESLint version, omit `eslint` from the command.
+
+```sh
+npm install --save-dev eslint accessibi-linter
+```
+
+To install from a local checkout, run `npm run build` in the checkout first.
+Then run the following from your project, adjusting the path as needed.
 
 ```sh
 npm install --save-dev eslint ../accessibi-linter
 ```
-
-The example assumes the checkout is next to your project. Adjust the path to
-match your checkout.
 
 Read the
 [official ESLint guidance on creating custom rules](https://eslint.org/docs/latest/extend/custom-rules).
@@ -66,7 +70,7 @@ npx eslint .
 | `a11y/skipped-headings`            | Flags jumps of more than one heading level in source order. Recognizes `<h1>` through `<h6>` and `<Typography>` with a literal `variant` such as `"h2"`.                |
 | `a11y/use-of-hr`                   | Flags every `<hr>` and `<Hr>` for review. Use a horizontal rule for a thematic break.                                                                                   |
 
-## Testing
+## Building and testing
 
 From the plugin checkout, install the development dependencies and run the
 tests.
@@ -74,9 +78,15 @@ tests.
 ```sh
 npm install
 npm test
+npm run build
 ```
 
-Each rule has a `*.test.js` file in `tests/`. The suite uses ESLint's
+The build copies the native ES modules from `src/` into `dist/`. Both
+`npm pack` and `npm publish` run the build automatically through `prepack`.
+To try the packaged release locally, run `npm pack` in the checkout and install
+the resulting `.tgz` file in your project.
+
+Each rule has a `*.test.js` file in `__tests__/`. The suite uses ESLint's
 `RuleTester` with JSX enabled and runs through Node's built-in test runner. When
 adding or changing a rule, include JSX examples that should pass and examples
 that should report a diagnostic. For editor suggestions, assert the exact JSX
