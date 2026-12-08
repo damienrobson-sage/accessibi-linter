@@ -5,8 +5,8 @@ Custom ESLint rules for JSX accessibility from the Sage Accessibility team.
 ## Installation
 
 The plugin supports ESLint 9 and 10. Once the package is published to npm,
-install it from your project directory. If your project already uses a
-supported ESLint version, omit `eslint` from the command.
+install it from your project directory. If your project already uses a supported
+ESLint version, omit `eslint` from the command.
 
 ```sh
 npm install --save-dev eslint accessibi-linter
@@ -24,8 +24,8 @@ Read the
 
 ## Usage
 
-Add this entry to your ESLint flat config, or use it as a starting point for
-`eslint.config.mjs`. Each rule is enabled individually.
+The plugin supports ESLint flat config. For a minimal setup, add its recommended
+config to `eslint.config.js` (or `eslint.config.mjs`):
 
 ```js
 import a11y from "accessibi-linter";
@@ -33,11 +33,24 @@ import a11y from "accessibi-linter";
 export default [
   {
     files: ["**/*.{js,jsx}"],
-    languageOptions: {
-      parserOptions: {
-        ecmaFeatures: { jsx: true },
-      },
-    },
+    ...a11y.configs["flat/recommended"],
+  },
+];
+```
+
+The recommended config registers the plugin under the `a11y` namespace, enables
+JSX parsing, and turns on rules marked as recommended. You can also configure
+individual rules yourself.
+
+Currently, all rules are enabled with the exception of `a11y/use-of-hr`.
+
+```js
+import a11y from "accessibi-linter";
+
+export default [
+  {
+    files: ["**/*.{js,jsx}"],
+    ...a11y.configs.jsx,
     plugins: { a11y },
     rules: {
       "a11y/missing-role": "warn",
@@ -46,11 +59,14 @@ export default [
       "a11y/require-dialog-name": "warn",
       "a11y/require-visible-field-label": "warn",
       "a11y/skipped-headings": "warn",
-      "a11y/use-of-hr": "warn",
+      "a11y/use-of-hr": "off",
     },
   },
 ];
 ```
+
+The JSX config supplies only the JSX parser option; register the plugin and
+choose rule severities in your own config when using this approach.
 
 Run ESLint from your project directory.
 
@@ -81,13 +97,17 @@ npm test
 npm run build
 ```
 
-The build copies the native ES modules from `src/` into `dist/`. Both
-`npm pack` and `npm publish` run the build automatically through `prepack`.
-To try the packaged release locally, run `npm pack` in the checkout and install
-the resulting `.tgz` file in your project.
+The build copies the native ES modules from `src/` into `dist/`. Both `npm pack`
+and `npm publish` run the build automatically through `prepack`. To try the
+packaged release locally, run `npm pack` in the checkout and install the
+resulting `.tgz` file in your project.
 
 Each rule has a `*.test.js` file in `__tests__/`. The suite uses ESLint's
 `RuleTester` with JSX enabled and runs through Node's built-in test runner. When
 adding or changing a rule, include JSX examples that should pass and examples
 that should report a diagnostic. For editor suggestions, assert the exact JSX
 produced by applying the suggestion.
+
+License
+
+`accessibi-linter` is licensed under the [MIT License](./LICENSE.md).

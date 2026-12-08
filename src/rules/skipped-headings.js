@@ -5,7 +5,7 @@ export default {
     type: "problem",
     docs: {
       description: "Ensure headings are not skipped.",
-      recommended: false,
+      recommended: true,
     },
     schema: [],
     messages: {

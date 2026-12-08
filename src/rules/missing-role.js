@@ -6,7 +6,7 @@ export default {
     docs: {
       description:
         "Require a `role` attribute on `<div>` elements that have an `aria-label`",
-      recommended: false,
+      recommended: true,
       url: "https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/",
     },
     messages: {

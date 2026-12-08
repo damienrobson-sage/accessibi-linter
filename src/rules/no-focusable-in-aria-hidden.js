@@ -31,6 +31,7 @@ export default {
     type: "problem",
     docs: {
       description: "Disallow tabbable elements inside `aria-hidden` content",
+      recommended: true,
     },
     schema: [],
     messages: {

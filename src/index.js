@@ -5,15 +5,35 @@ import requireDialogName from "./rules/require-dialog-name.js";
 import requireVisibleFieldLabel from "./rules/require-visible-field-label.js";
 import skippedHeadings from "./rules/skipped-headings.js";
 import useOfHr from "./rules/use-of-hr.js";
+import jsxConfig from "./configs/index.js";
 
-export default {
-  rules: {
-    "missing-role": missingRole,
-    "no-focusable-in-aria-hidden": noFocusableInAriaHidden,
-    "no-nested-interactive": noNestedInteractive,
-    "require-dialog-name": requireDialogName,
-    "require-visible-field-label": requireVisibleFieldLabel,
-    "skipped-headings": skippedHeadings,
-    "use-of-hr": useOfHr,
-  },
+const rules = {
+  "missing-role": missingRole,
+  "no-focusable-in-aria-hidden": noFocusableInAriaHidden,
+  "no-nested-interactive": noNestedInteractive,
+  "require-dialog-name": requireDialogName,
+  "require-visible-field-label": requireVisibleFieldLabel,
+  "skipped-headings": skippedHeadings,
+  "use-of-hr": useOfHr,
 };
+
+const recommendedRules = Object.fromEntries(
+  Object.entries(rules)
+    .filter(([, rule]) => rule.meta.docs.recommended)
+    .map(([name]) => [`a11y/${name}`, "warn"]),
+);
+
+const plugin = {
+  configs: {
+    jsx: jsxConfig,
+  },
+  rules,
+};
+
+plugin.configs["flat/recommended"] = {
+  ...jsxConfig,
+  plugins: { a11y: plugin },
+  rules: recommendedRules,
+};
+
+export default plugin;

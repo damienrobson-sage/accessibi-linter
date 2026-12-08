@@ -13,7 +13,7 @@ function hasName(node, name) {
 export default {
   meta: {
     type: "problem",
-    docs: { description: "Require a name on dialogs" },
+    docs: { description: "Require a name on dialogs", recommended: true },
     schema: [],
     messages: {
       missingDialogName:

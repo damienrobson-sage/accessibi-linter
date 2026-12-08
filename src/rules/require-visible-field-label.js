@@ -5,6 +5,7 @@ export default {
     type: "problem",
     docs: {
       description: "Require a visible label when a TextField has a placeholder",
+      recommended: true,
     },
     schema: [],
     messages: {
