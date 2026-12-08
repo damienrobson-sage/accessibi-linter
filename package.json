@@ -1,5 +1,5 @@
 {
-  "name": "eslint-plugin-a11y",
+  "name": "accessibi-linter",
   "version": "1.0.0",
   "description": "An ESLint plugin for custom accessibility rules from the Sage Accessibility team.",
   "type": "module",
